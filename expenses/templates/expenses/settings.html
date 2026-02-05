@@ -1,0 +1,68 @@
+{% extends 'expenses/base.html' %}
+{% block title %}Account Settings - Expense Tracker{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Account Settings</h4>
+                </div>
+                <div class="card-body">
+                    
+                    <div class="text-center mb-4">
+                        <img src="{{ user.profile.image.url }}" 
+                             class="rounded-circle shadow" 
+                             style="width: 120px; height: 120px; object-fit: cover; border: 4px solid #fff;">
+                        <h3 class="mt-2">{{ user.first_name }} {{ user.last_name }}</h3>
+                        <p class="text-muted">@{{ user.username }}</p>
+                    </div>
+
+                    <hr>
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <h5 class="text-primary mb-3">Personal Info</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>First Name</label>
+                                {{ u_form.first_name }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Last Name</label>
+                                {{ u_form.last_name }}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Email (Read Only)</label>
+                            {{ u_form.email }}
+                        </div>
+
+                        <h5 class="text-primary mt-4 mb-3">Profile Picture</h5>
+                        <div class="mb-3">
+                            {{ p_form.image }}
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-success">Update Profile</button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="text-danger mb-0">Security</h5>
+                            <small class="text-muted">Change your account password securely.</small>
+                        </div>
+                        <a href="{% url 'password_change' %}" class="btn btn-outline-danger">Change Password</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
